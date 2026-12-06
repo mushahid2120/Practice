@@ -13,43 +13,51 @@
 
 #include <iostream>
 #include <vector>
-#include<set>
+#include <set>
 #include <algorithm>
 #include <numeric>
 using namespace std;
 void BetterGenSubSet(set<vector<int>> &result, vector<int> ds, vector<int> &arr, int index, int target)
 {
-    cout<<index<<"__"<<target<<endl;
-    if (target == 0 )
+    if (index >= arr.size())
     {
-        sort(ds.begin(),ds.end());
-        result.insert(ds);
-        
+        // cout << index<<"--"<<target<<" ";
+        if (target == 0)
+            result.insert(ds);
         return;
     }
-    for (int i = index; i < arr.size(); i++)
+    if (target >= arr[index])
     {
-        if (arr[i] > target )
-            break;
-        ds.push_back(arr[i]);
-        BetterGenSubSet(result, ds, arr, i+1, target - arr[i]);
+        ds.push_back(arr[index]);
+        BetterGenSubSet(result, ds, arr, index + 1, target - arr[index]);
         ds.pop_back();
     }
+    bool flag=false;
+    while (index < arr.size() && index > 0 && arr[index] == arr[index - 1])
+    {
+        index++;
+        flag=true;
+    }             
+    if(!flag) 
+    index++;                                  
+    BetterGenSubSet(result, ds, arr, index, target);
 }
 int main()
 {
-    vector<int> arr = {1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1};
-    int target = 30;
-    if(accumulate(arr.begin(),arr.end(),0)<target){
-        cout<<" empty";
+    vector<int> arr = {1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1};
+    // vector<int> arr = {1, 1, 1, 2, 2};
+    int target =  30;
+    if (accumulate(arr.begin(), arr.end(), 0) < target)
+    {
+        cout << " empty";
         return 0;
     }
-    sort(arr.begin(),arr.end());
+    sort(arr.begin(), arr.end());
     set<vector<int>> result;
     vector<int> ds;
     BetterGenSubSet(result, ds, arr, 0, target);
     // vector<vector<int>> newResult(result.begin(),result.end());
-    for (auto v : vector<vector<int>>(result.begin(),result.end()))
+    for (auto v : result)
     {
         for (int i : v)
         {
