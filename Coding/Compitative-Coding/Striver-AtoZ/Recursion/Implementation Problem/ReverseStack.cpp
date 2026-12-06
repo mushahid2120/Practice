@@ -18,10 +18,9 @@ void reverseArr(stack<int> &st, stack<int> &ans)
     if (st.empty()){
         return;
     }
-    reverseArr(st,ans);
-    cout<<st.top()<<" ";
     ans.push(st.top());
     st.pop();
+    reverseArr(st,ans);
 }
 
 int main()
@@ -29,9 +28,10 @@ int main()
     stack<int> st({4, 1, 3, 2});
     stack<int> ans;
     reverseArr(st,ans);
-    while(!ans.empty()){
-        cout << ans.top() << " ";
-        ans.pop(); 
+    st=ans;
+    while(!st.empty()){
+        cout << st.top() << " ";
+        st.pop(); 
     }
 
 }
