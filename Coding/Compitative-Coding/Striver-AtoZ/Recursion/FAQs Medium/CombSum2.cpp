@@ -19,10 +19,11 @@
 using namespace std;
 void BetterGenSubSet(set<vector<int>> &result, vector<int> ds, vector<int> &arr, int index, int target)
 {
-    if (index >= arr.size())
+    if (index >= arr.size() || target==0)
     {
         // cout << index<<"--"<<target<<" ";
         if (target == 0)
+        cout<<endl;
             result.insert(ds);
         return;
     }
@@ -44,9 +45,9 @@ void BetterGenSubSet(set<vector<int>> &result, vector<int> ds, vector<int> &arr,
 }
 int main()
 {
-    vector<int> arr = {1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1};
-    // vector<int> arr = {1, 1, 1, 2, 2};
-    int target =  30;
+    // vector<int> arr = {1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1};
+    vector<int> arr = {1, 1, 1, 2, 2};
+    int target =  4;
     if (accumulate(arr.begin(), arr.end(), 0) < target)
     {
         cout << " empty";
