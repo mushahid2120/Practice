@@ -14,60 +14,54 @@
 
 #include <iostream>
 #include <vector>
+#include <set>
 using namespace std;
 
-bool searchWord(vector<vector<char>> &board, string word, string st, int index, int i, int j, int n, int m)
+bool searchWord(vector<vector<char>> &board, string word, string st, int index, int i, int j)
 {
-    cout << i << " " << j << "---- " << st << " searching:" << word[index];
-    cout << endl;
-    if (index >= word.size())
+    cout<<"index="<<index<<" i="<<i<<" j="<<j<<" "<<st<<endl;
+    if (index == word.size())
     {
-        cout << st;
-        if (word == st)
-        {
-            return true;
-        }
+        return true;
+    }
+    if (i < 0 || i >= board.size() || j < 0 || j >= board[0].size() || board[i][j] != word[index])
         return false;
-    }
-    char temp=board[i][j];
-    board[i][j] = '0';
-    if (i + 1 < n && word[index] == board[i + 1][j])
-    {
-        if (searchWord(board, word, st + board[i + 1][j], index + 1, i + 1, j, n, m))
-            return true;
-    }
-    if (i - 1 >= 0 && word[index] == board[i - 1][j])
-    {
-        if (searchWord(board, word, st + board[i - 1][j], index + 1, i - 1, j, n, m))
-            return true;
-    }
-    if (j + 1 < m && word[index] == board[i][j + 1])
-    {
-        if (searchWord(board, word, st + board[i][j + 1], index + 1, i, j + 1, n, m))
-            return true;
-    }
-    if (j - 1 >= 0 && word[index] == board[i][j - 1])
-    {
-        if (searchWord(board, word, st + board[i][j - 1], index + 1, i, j - 1, n, m))
-            return true;
-    }
+
+    char temp = board[i][j];
+    st += temp;
+    board[i][j] = '#';
+    bool isExit = searchWord(board, word, st, index + 1, i + 1, j) ||
+                  searchWord(board, word, st, index + 1, i - 1, j) ||
+                  searchWord(board, word, st, index + 1, i, j + 1) ||
+                  searchWord(board, word, st, index + 1, i, j - 1);
     board[i][j]=temp;
-    return false;
+    return isExit;
 }
 
 int main()
 {
-    vector<vector<char>> board = {{'A','A','A','A','A','A'},{'A','A','A','A','A','A'},{'A','A','A','A','A','A'},{'A','A','A','A','A','A'},{'A','A','A','A','A','A'},{'A','A','A','A','A','A'}};
-    string word = "AAAAAAAAAAAAAAB";
+    vector<vector<char>> board = {{'A', 'A', 'A', 'A', 'A', 'A'}, {'A', 'A', 'A', 'A', 'A', 'A'}, {'A', 'A', 'A', 'A', 'A', 'A'}, {'A', 'A', 'A', 'A', 'A', 'A'}, {'A', 'A', 'A', 'A', 'A', 'A'}, {'A', 'A', 'A', 'A', 'A', 'A'}};
+    string word = "AAAAB";
     string st;
     int n = board.size(), m = board[0].size();
+    set<char> boardUniqueCount,wordUniqueCount;
+    for(int i=0;i<n;i++){
+        for(int j=0;j<m;j++){
+            boardUniqueCount.insert(board[i][j]);
+        }
+    }
+    for(int i=0;i<word.size();i++){
+        wordUniqueCount.insert(word[i]);
+    }
+    if(wordUniqueCount.size()>boardUniqueCount.size())
+    return false;
     for (int i = 0; i < n; i++)
     {
         for (int j = 0; j < m; j++)
         {
             if (word[0] == board[i][j])
             {
-                if (searchWord(board, word, word.substr(0, 1), 1, i, j, n, m))
+                if (searchWord(board, word,"", 0, i, j))
                 {
                     cout << "true" << endl;
                     break;
