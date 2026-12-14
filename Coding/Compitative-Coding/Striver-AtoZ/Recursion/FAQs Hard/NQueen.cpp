@@ -26,58 +26,66 @@
 #include <vector>
 using namespace std;
 
-bool checkIsValidQueen(vector<string> board, int i, int j, int n)
+bool checkIsValidQueen(vector<string> board, int row, int col, int n)
 {
-    int rowCount = 0, colCount = 0, diaCount = 0;
-    for (int k = 0; k < n; k++)
-    {
-        if (board[i][k] == 'Q')
-            colCount++;
-        if (board[k][j] == 'Q')
-            rowCount++;
-    }
-    if (rowCount > 1 && colCount > 1)
+    // Upper col
+    int count = 0;
+    for (int i = 0; i <= row; i++)
+        if (board[i][col] == 'Q')
+            count++;
+
+    if (count > 1)
         return false;
-    if (i > j)
-    {
-        i = i - j;
-        j = 0;
-    }
-    else
-    {
-        i = 0;
-        j = j - i;
-    }
-    while (i < n && j < n)
+
+    int i = row, j = col;
+    count = 0;
+
+    // Left top corner diagonal
+    while (i >= 0 && j >= 0)
     {
         if (board[i][j] == 'Q')
-            diaCount++;
-        i++;
+            count++;
+        i--;
+        j--;
+    }
+
+    if (count > 1)
+        return false;
+    i = row, j = col, count = 0;
+
+    // Right top coner diagonal
+    while (i >= 0 && j < n)
+    {
+        if (board[i][j] == 'Q')
+            count++;
+        i--;
         j++;
     }
-    if (diaCount > 1)
+
+    if (count > 1)
         return false;
     return true;
 }
 
-void solveNQueen(vector<vector<string>> &result, vector<string> &current, int i, int j, int n)
+void solveNQueen(vector<vector<string>> &result, vector<string> &current, int row, int n)
 {
-    cout <<i<<" "<<j<<endl;
-    if (i >= n)
+
+    if (row == n)
     {
         result.push_back(current);
         return;
     }
-    if (!checkIsValidQueen(current, i, j, n))
+
+    for (int col = 0; col < n; col++)
     {
-        // cout << i << " " << j << endl;
-        return;
-    }
-    for (; j < n; j++)
-    {
-        current[i][j] = 'Q';
-        solveNQueen(result, current, i+1, j, n);
-        current[i][j] = '.';
+        current[row][col] = 'Q';
+        bool isSafe = checkIsValidQueen(current, row, col, n);
+
+        if (isSafe)
+        {
+            solveNQueen(result, current, row + 1, n);
+        }
+        current[row][col] = '.';
     }
 }
 
@@ -86,7 +94,7 @@ int main()
     int n = 4;
     vector<string> current(n, string(n, '.'));
     vector<vector<string>> result;
-    solveNQueen(result, current, 0, 0, n);
+    solveNQueen(result, current, 0, n);
     for (auto solution : result)
     {
         for (auto s : solution)
@@ -95,5 +103,11 @@ int main()
         }
         cout << endl;
     }
+    // current[0][0]='Q';
+    // current[1][1]='Q';
+    // current[2][2]='Q';
+    // current[3][3]='Q';
+
+    // cout<<checkIsValidQueen(current,3,3,4);
     return 0;
 }

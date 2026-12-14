@@ -22,6 +22,29 @@
 #include <vector>
 using namespace std;
 
+void searchPath(vector<string>& result,vector<vector<int>>& grid,string current,int i,int j,int n){
+    if(i<0 || i>=n || j<0 || j>=n||grid[i][j]==0){
+        return;
+    }
+    if(i==n-1 && j==n-1){
+        result.push_back(current);
+        return;
+    }
+    grid[i][j]=0;
+    searchPath(result,grid,current+'D',i+1,j,n);
+    searchPath(result,grid,current+'U',i-1,j,n);
+    searchPath(result,grid,current+'R',i,j+1,n);
+    searchPath(result,grid,current+'L',i,j-1,n);
+    grid[i][j]='1';
+}
+
 int main(){
+    int n=3;
+    vector<vector<int>> grid={ {1, 0, 0} , {1, 1, 0}, {0, 1, 1} };
+    vector<string> result;
+    searchPath(result,grid,"",0,0,n);
+    for(auto s:result){
+        cout<<s<<" ";
+    }
     return 0;
 }
