@@ -35,15 +35,111 @@
 #include <vector>
 using namespace std;
 
-void sudokuSolver(vector<vector<char>> &board, vector<vector<bool>> &row, vector<vector<bool>> &col,int i)
+bool isPossible(vector<vector<bool>> &row, vector<vector<bool>> &col, vector<vector<bool>> &block, int i, int j, int n)
 {
-    if(i==9){
-        return;
+    if (row[i][n])
+        return false;
+    if (col[n][j])
+        return false;
+    int r = ((i / 3) * 3) + (j / 3);
+    if (block[r + 1][n])
+        return false;
+    return true;
+}
+
+bool sudokuSolver(vector<vector<char>> &board, vector<vector<bool>> &row, vector<vector<bool>> &col, vector<vector<bool>> &block, int i, int j)
+{
+
+    for (; i < 9; i++)
+    {
+        for (; j < 9; j++)
+        {
+            if (board[i][j] != '.')
+                continue;
+            for (char c='1';c<='9';c++)
+            {
+                int n=c-'0';
+                if (isPossible(row, col, block, i, j,n))
+                {
+                    cout<<i<<" "<<j<<" "<<n<<endl;
+                    board[i][j] = c;
+                    row[i][n] = true;
+                    col[j][n] = true;
+                    int r = ((i / 3) * 3) + (j / 3);
+                    block[r + 1][n] = true;
+                    if (sudokuSolver(board, row, col, block, i, j))
+                    {
+                        return true;
+                    }
+                    else
+                    {
+                        // cout << "returned = " << i << ' ' << j << endl;
+                        // for (int r = 0; r <=i; r++)
+                        // {
+                        //     for (int c = 0; c < 9; c++)
+                        //     {
+                        //         cout << row[r][c] << ' ';
+                        //     }
+                        //     cout << endl;
+                        // }
+                        board[i][j] = '.';
+                        row[i][n] = false;
+                        col[j][n] = false;
+                        block[r + 1][n] = false;
+                    }
+                }
+            }
+            // cout<<i<<' '<<j;
+            // cout << "false";
+            // cout<<endl<<endl;
+            return false;
+        }
+        j = 0;
     }
 
-    for(int j=0;j<9;j++){
-        if(board[i][j])
+    cout << "true";
+    return true;
+}
+
+bool isExist(vector<vector<char>> &board, int row, int col, char c)
+{
+    for (int i = 0; i < 9; i++)
+    {
+        if (board[i][col] == c)
+            return false;
+        if (board[row][i] == c)
+            return false;
+        // cout<<((row/3)*3)+(i/3)<<" "<<(i%3)<<endl;
+        if (board[((row / 3) * 3) + (i / 3)][((col / 3) * 3) + (i % 3)] == c)
+            return false;
     }
+    return true;
+}
+
+bool sudokuSolve(vector<vector<char>> &board, int i, int j)
+{
+    for (; i < 9; i++)
+    {
+        for (; j < 9; j++)
+        {
+            if (board[i][j] != '.')
+                continue;
+            for (char c = '1'; c <= '9'; c++)
+            {
+                if (isExist(board, i, j, c))
+                {
+                    board[i][j] = c;
+                    if (sudokuSolve(board, i, j))
+                        return true;
+                    else
+                        board[i][j] = '.';
+                }
+            }
+            return false;
+        }
+        j = 0;
+    }
+    return true;
 }
 
 int main()
@@ -59,6 +155,7 @@ int main()
                                   {'.', '.', '.', '.', '8', '.', '.', '7', '9'}};
     vector<vector<bool>> row(10, vector<bool>(10, false));
     vector<vector<bool>> col(10, vector<bool>(10, false));
+    vector<vector<bool>> block(10, vector<bool>(10, false));
     for (int i = 0; i < 9; i++)
     {
         for (int j = 0; j < 9; j++)
@@ -68,11 +165,23 @@ int main()
             if (current != '.')
             {
                 row[i][current - '0'] = true;
-                col[current - '0'][j] = true;
+                col[j][current - '0'] = true;
+                int row = ((i / 3) * 3) + (j / 3);
+                block[row + 1][current - '0'] = true;
             }
         }
     }
-    for (auto i : row)
+    // cout << "row" << endl;
+    // for (auto i : row)
+    // {
+    //     for (bool b : i)
+    //     {
+    //         cout << b << " ";
+    //     }
+    //     cout << endl;
+    // }
+    cout << "col" << endl;
+    for (auto i : col)
     {
         for (bool b : i)
         {
@@ -80,5 +189,54 @@ int main()
         }
         cout << endl;
     }
+    // cout << "Block" << endl;
+    // for (auto i : block)
+    // {
+    //     for (bool b : i)
+    //     {
+    //         cout << b << " ";
+    //     }
+    //     cout << endl;
+    // }
+    sudokuSolver(board, row, col, block, 0, 0);
+    // cout << "row" << endl;
+    // for (auto i : row)
+    // {
+    //     for (bool b : i)
+    //     {
+    //         cout << b << " ";
+    //     }
+    //     cout << endl;
+    // }
+    cout << "col" << endl;
+    for (auto i : col)
+    {
+        for (bool b : i)
+        {
+            cout << b << " ";
+        }
+        cout << endl;
+    }
+    // cout << "Block" << endl;
+    // for (auto i : block)
+    // {
+    //     for (bool b : i)
+    //     {
+    //         cout << b << " ";
+    //     }
+    //     cout << endl;
+    // }
+
+    // sudokuSolve(board, 0, 0);
+    cout << endl;
+    for (auto r : board)
+    {
+        for (char c : r)
+        {
+            cout << c << " ";
+        }
+        cout << endl;
+    }
+
     return 0;
 }
