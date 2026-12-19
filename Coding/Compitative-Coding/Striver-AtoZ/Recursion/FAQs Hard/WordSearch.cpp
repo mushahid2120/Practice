@@ -23,18 +23,18 @@ bool searchWord(vector<vector<char>> &board, string word, string st, int index, 
     if (index == word.size())
     {
         return true;
-    }
+    }     
     if (i < 0 || i >= board.size() || j < 0 || j >= board[0].size() || board[i][j] != word[index])
         return false;
 
     char temp = board[i][j];
     st += temp;
-    board[i][j] = '#';
-    bool isExit = searchWord(board, word, st, index + 1, i + 1, j) ||
-                  searchWord(board, word, st, index + 1, i - 1, j) ||
-                  searchWord(board, word, st, index + 1, i, j + 1) ||
-                  searchWord(board, word, st, index + 1, i, j - 1);
-    board[i][j]=temp;
+    board[i][j] = '#';  // Change that letter
+    bool isExit = searchWord(board, word, st, index + 1, i + 1, j) ||  //up
+                  searchWord(board, word, st, index + 1, i - 1, j) ||  //down
+                  searchWord(board, word, st, index + 1, i, j + 1) ||  //right
+                  searchWord(board, word, st, index + 1, i, j - 1);    //left
+    board[i][j]=temp;    // placed the letter where it belongs to.
     return isExit;
 }
 

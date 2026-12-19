@@ -27,14 +27,14 @@ void BetterGenSubSet(set<vector<int>> &result, vector<int> ds, vector<int> &arr,
             result.insert(ds);
         return;
     }
-    if (target >= arr[index])
+    if (target >= arr[index]) //checking the element is the valid choice or not
     {
         ds.push_back(arr[index]);
         BetterGenSubSet(result, ds, arr, index + 1, target - arr[index]);
         ds.pop_back();
     }
     bool flag=false;
-    while (index < arr.size() && index > 0 && arr[index] == arr[index - 1])
+    while (index < arr.size() && index > 0 && arr[index] == arr[index - 1])  // Skipping the same element 
     {
         index++;
         flag=true;

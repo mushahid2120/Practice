@@ -56,12 +56,12 @@ bool sudokuSolver(vector<vector<char>> &board, vector<vector<bool>> &row, vector
         {
             if (board[i][j] != '.')
                 continue;
-            for (char c='1';c<='9';c++)
+            for (char c = '1'; c <= '9'; c++)
             {
-                int n=c-'0';
-                if (isPossible(row, col, block, i, j,n))
+                int n = c - '0';
+                if (isPossible(row, col, block, i, j, n))
                 {
-                    cout<<i<<" "<<j<<" "<<n<<endl;
+                    cout << i << " " << j << " " << n << endl;
                     board[i][j] = c;
                     row[i][n] = true;
                     col[j][n] = true;
@@ -105,12 +105,11 @@ bool isExist(vector<vector<char>> &board, int row, int col, char c)
 {
     for (int i = 0; i < 9; i++)
     {
-        if (board[i][col] == c)
+        if (board[i][col] == c) // Checking in the column
             return false;
-        if (board[row][i] == c)
+        if (board[row][i] == c) // Checking in the row
             return false;
-        // cout<<((row/3)*3)+(i/3)<<" "<<(i%3)<<endl;
-        if (board[((row / 3) * 3) + (i / 3)][((col / 3) * 3) + (i % 3)] == c)
+        if (board[((row / 3) * 3) + (i / 3)][((col / 3) * 3) + (i % 3)] == c) // Checking in the block
             return false;
     }
     return true;
@@ -122,24 +121,24 @@ bool sudokuSolve(vector<vector<char>> &board, int i, int j)
     {
         for (; j < 9; j++)
         {
-            if (board[i][j] != '.')
+            if (board[i][j] != '.') // Skip the position is not empty
                 continue;
-            for (char c = '1'; c <= '9'; c++)
+            for (char c = '1'; c <= '9'; c++) // Trying every number from 1 to 9
             {
-                if (isExist(board, i, j, c))
+                if (isExist(board, i, j, c)) // move forward if the numsber valid for the position
                 {
-                    board[i][j] = c;
-                    if (sudokuSolve(board, i, j))
+                    board[i][j] = c;              // place that number
+                    if (sudokuSolve(board, i, j)) // moved forward and try looking for other empty position
                         return true;
                     else
-                        board[i][j] = '.';
+                        board[i][j] = '.';  // If the choosen number is suitable for that position then make it empty then try other number
                 }
             }
-            return false;
+            return false;  // If you try every number 1 to 9 for that particular position then return false because there is no suitable number for this position that mean you have choose something wrong previously 
         }
-        j = 0;
+        j = 0;   // row is changing so start looking with the 0th column
     }
-    return true;
+    return true;  // If you reach to the end of the sudoku that mean you already placed every position with suitable number. 
 }
 
 int main()

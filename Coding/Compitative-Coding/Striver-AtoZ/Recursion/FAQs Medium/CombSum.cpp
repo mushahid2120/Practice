@@ -42,9 +42,9 @@ void BetterGenSubSet(vector<vector<int>> &result,vector<int>ds,vector<int> &arr,
     for(int i=index;i<arr.size();i++){
         if(arr[i]>target)
          continue;;
-        ds.push_back(arr[i]);
+        ds.push_back(arr[i]);   //select it
         BetterGenSubSet(result,ds,arr,i,target-arr[i]);
-        ds.pop_back();
+        ds.pop_back();  // skip it
     }
 }
 

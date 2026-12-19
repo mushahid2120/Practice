@@ -76,12 +76,12 @@ void solveNQueen(vector<vector<string>> &result, vector<string> &current, int ro
         return;
     }
 
-    for (int col = 0; col < n; col++)
+    for (int col = 0; col < n; col++) // try Placing Queen one by one in every position in the same col
     {
         current[row][col] = 'Q';
         bool isSafe = checkIsValidQueen(current, row, col, n);
 
-        if (isSafe)
+        if (isSafe) // Check it brefore placing it.
         {
             solveNQueen(result, current, row + 1, n);
         }

@@ -20,7 +20,7 @@ using namespace std;
 bool isValidColor(vector<vector<int>> &graph, vector<int> &coloring, int color)
 {
     int vertexIndex=coloring.size();
-    for(int c:graph[vertexIndex])
+    for(int c:graph[vertexIndex])  // Only check the ajecent color whether adjacent color is same or not
         if(c<vertexIndex && coloring[c]==color) return false;
     return true;
 }
@@ -33,12 +33,12 @@ bool coloringSolution(vector<vector<int>> &graph, vector<int> &coloring, int n, 
     }
     for (int c = 0; c < m; c++)
     {
-        if (isValidColor(graph, coloring, c))
+        if (isValidColor(graph, coloring, c)) // Checking the color is valid or not
         {
             coloring.push_back(c);
-            if (coloringSolution( graph, coloring, n, m))
+            if (coloringSolution( graph, coloring, n, m))    //If the combination is valid and return true and no need to check again
                 return true;
-            coloring.pop_back();
+            coloring.pop_back();  //if the combination is valid and remove that color and try other color
         }
     }
     return false;
@@ -51,8 +51,8 @@ int main()
     vector<int> coloring = {};
     vector<vector<int>> graph(n);
     // cout<<graph.size();
-    for (int i = 0; i < edges.size(); i++)
-    {
+    for (int i = 0; i < edges.size(); i++)   // Creating the adjency list
+    { 
         int first = edges[i][0], second = edges[i][1];
         graph[first].push_back(second);
         graph[second].push_back(first);

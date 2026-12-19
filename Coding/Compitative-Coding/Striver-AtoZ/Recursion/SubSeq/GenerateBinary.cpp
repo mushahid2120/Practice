@@ -19,7 +19,7 @@ void generateBinaries(vector<string>& result,string st,int n,bool isOne){
         result.push_back(st);
         return ;
     }
-    if(!isOne){
+    if(!isOne){          //is One telling weather the previous element is the 1 or not 
         generateBinaries(result,st+"1",n,true);
     }
     generateBinaries(result,st+"0",n,false);
